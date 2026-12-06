@@ -1,0 +1,14 @@
+# Python / Flask
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# SQLite 数据库（只在本地，绝不提交）
+data/
+*.db
+*.sqlite3
+
+# 编辑器 / 系统
+.DS_Store
