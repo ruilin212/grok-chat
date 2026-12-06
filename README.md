@@ -36,4 +36,4 @@ API Key 只保存在你本机浏览器的 localStorage 里，不会上传到任�
 
 ## 作者
 
-Xiang Yuan — X: [@skyxxzam](https://x.com/skyxxzam) — skyxxzam@gmail.com
+Terry — X: [@skyxxzam](https://x.com/skyxxzam) — skyxxzam@gmail.com
