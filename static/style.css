@@ -27,14 +27,60 @@ button:disabled { background: #ccc; cursor: not-allowed; }
 button.secondary { background: #fff; color: #111; border: 1px solid #111; }
 button.danger { background: #fff; color: #dc2626; border: 1px solid #dc2626; }
 #chat { min-height: 300px; max-height: 55vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-.msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; line-height: 1.7; font-size: 15px; white-space: pre-wrap; word-break: break-word; }
+.msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; line-height: 1.7; font-size: 15px; word-break: break-word; }
 .msg.user { align-self: flex-end; background: #111; color: #fff; }
 .msg.assistant { align-self: flex-start; background: #f0f0f0; }
 .msg.error { align-self: flex-start; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
 .msg.system { align-self: center; background: none; color: #888; font-size: 13px; padding: 0; }
 .msg .tokens { display: block; font-size: 12px; color: #888; margin-top: 6px; }
+.msg.user .tokens { color: #bbb; }
+.msg p { margin: 0 0 8px; }
+.msg p:last-child { margin-bottom: 0; }
+.msg h1, .msg h2, .msg h3, .msg h4 { margin: 12px 0 6px; line-height: 1.4; }
+.msg h1 { font-size: 19px; } .msg h2 { font-size: 17px; } .msg h3 { font-size: 16px; } .msg h4 { font-size: 15px; }
+.msg ul, .msg ol { margin: 4px 0 8px; padding-left: 22px; }
+.msg li { margin-bottom: 2px; }
+.msg blockquote { margin: 8px 0; padding: 4px 12px; border-left: 3px solid #ccc; color: #555; }
+.msg a { color: #2563eb; }
+.msg code { background: rgba(0,0,0,.08); padding: 1px 5px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.msg.user code { background: rgba(255,255,255,.2); }
+.msg pre { background: #111; color: #eee; padding: 12px; border-radius: 8px; overflow-x: auto; margin: 8px 0; position: relative; }
+.msg pre code { background: none; padding: 0; color: inherit; }
+.code-copy { position: absolute; top: 6px; right: 6px; padding: 2px 8px; font-size: 12px; background: #333; color: #fff; border-radius: 6px; }
+.msg-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.msg-actions button { padding: 2px 8px; font-size: 12px; background: #fff; color: #444; border: 1px solid #ccc; }
+.msg .attach-tag { display: block; font-size: 12px; color: #888; margin-bottom: 4px; }
+.msg.user .attach-tag { color: #bbb; }
 .composer { display: flex; gap: 10px; align-items: flex-end; }
 .composer textarea { flex: 1; resize: vertical; min-height: 48px; }
+.composer-btns { display: flex; gap: 8px; align-items: center; }
+.attach-btn { cursor: pointer; font-size: 20px; padding: 6px 8px; border: 1px solid #ccc; border-radius: 8px; background: #fff; }
+#searchResults { margin-bottom: 10px; }
+#searchResults .hit { padding: 8px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+#searchResults .hit:hover { background: #f5f5f5; }
+#searchResults .hit b { display: block; font-size: 13px; }
+#searchResults .hit span { color: #888; font-size: 12px; }
+.stats { font-size: 13px; line-height: 1.7; background: #f9fafb; border: 1px solid #e5e5e5; border-radius: 8px; padding: 10px; margin-top: 10px; }
+.stats table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.stats td, .stats th { padding: 3px 4px; text-align: left; border-bottom: 1px solid #eee; }
+.tpl-list { list-style: none; margin: 0; padding: 0; }
+.tpl-list li { padding: 8px; border-radius: 8px; font-size: 13px; }
+.tpl-list li:hover { background: #f5f5f5; }
+.tpl-list .tpl-name { font-weight: bold; }
+.tpl-list .tpl-desc { color: #888; font-size: 12px; }
+.tpl-list .actions { margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap; }
+.tpl-list .actions button { padding: 2px 8px; font-size: 12px; }
+.tpl-form input, .tpl-form textarea { margin-bottom: 8px; }
+.tpl-form summary { cursor: pointer; font-size: 13px; color: #2563eb; }
+details summary { cursor: pointer; font-size: 14px; }
+details textarea { margin-top: 8px; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  .sidebar { width: 100%; position: static; }
+  .msg { max-width: 100%; }
+  .composer { flex-direction: column; align-items: stretch; }
+  .composer-btns { justify-content: flex-end; }
+}
 .toolbar { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
 .status { font-size: 13px; color: #888; margin-top: 8px; }
 .banner { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; border-radius: 8px; padding: 10px 12px; font-size: 14px; margin-bottom: 16px; }

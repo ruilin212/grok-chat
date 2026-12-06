@@ -9,14 +9,30 @@
 <body>
 <header>
   <h1>Grok 对话小应用</h1>
-  <p>多对话 · 历史存进数据库 · API Key 在服务器端配置，不经过浏览器</p>
+  <p>流式回复 · Markdown · 模板 · 搜索 · 统计 · 分支 · API Key 在服务器端配置，不经过浏览器</p>
 </header>
 
 <div class="layout">
   <aside class="sidebar">
     <h2>对话</h2>
     <button id="newConvBtn" style="width:100%; margin-bottom:10px">＋ 新对话</button>
+    <input type="search" id="searchInput" placeholder="搜索全部对话…" style="margin-bottom:10px">
+    <div id="searchResults"></div>
     <ul class="conv-list" id="convList"></ul>
+    <div class="toolbar">
+      <button id="statsBtn" class="secondary" style="width:100%">用量统计</button>
+    </div>
+    <div id="statsPanel" class="stats" hidden></div>
+    <h2 style="margin-top:16px">提示词模板</h2>
+    <ul class="tpl-list" id="tplList"></ul>
+    <details class="tpl-form">
+      <summary>新建模板</summary>
+      <input type="text" id="tplName" placeholder="模板名称">
+      <textarea id="tplPrompt" placeholder="系统提示词…" rows="3"></textarea>
+      <input type="text" id="tplDesc" placeholder="一句话说明（可选）">
+      <button id="tplCreateBtn" class="secondary">保存模板</button>
+      <span class="status" id="tplStatus"></span>
+    </details>
   </aside>
 
   <main>
@@ -26,18 +42,22 @@
       <div class="row">
         <div>
           <label for="model">模型</label>
-          <select id="model">
-            <option value="grok-4">grok-4</option>
-            <option value="grok-4-fast">grok-4-fast</option>
-            <option value="grok-3">grok-3</option>
-            <option value="grok-3-mini">grok-3-mini</option>
-          </select>
+          <select id="model"></select>
+          <span class="status" id="modelSource"></span>
         </div>
         <div>
           <label for="temperature">温度（0–2，越低越严谨）</label>
           <input type="text" id="temperature" value="0.7">
         </div>
       </div>
+      <details>
+        <summary>系统提示词（这个对话的人设 / 指令）</summary>
+        <textarea id="systemPrompt" placeholder="例如：你是一名资深 Python 工程师，回答要简洁，先给代码再解释。" rows="3" style="margin-top:8px"></textarea>
+        <div class="toolbar">
+          <button id="saveSystemBtn" class="secondary">保存系统提示词</button>
+          <span class="status" id="systemStatus"></span>
+        </div>
+      </details>
       <div class="toolbar">
         <button id="saveSettingsBtn" class="secondary">保存当前对话设置</button>
         <span class="status" id="settingsStatus"></span>
@@ -50,15 +70,21 @@
       </div>
       <div class="composer" style="margin-top:16px">
         <textarea id="input" placeholder="输入消息…（Enter 发送，Shift + Enter 换行）"></textarea>
-        <button id="sendBtn">发送</button>
+        <div class="composer-btns">
+          <label class="attach-btn" title="附加文本 / 代码文件（最大 100KB）">📎 附件<input type="file" id="fileInput" hidden></label>
+          <button id="stopBtn" class="danger" disabled>停止</button>
+          <button id="sendBtn">发送</button>
+        </div>
       </div>
       <div class="toolbar">
+        <span class="status" id="attachStatus"></span>
+        <button id="regenBtn" class="secondary" disabled>重新生成</button>
         <button id="exportBtn" class="secondary">导出为 Markdown</button>
         <span class="status">对话记录保存在服务器数据库里，刷新页面不会丢。</span>
       </div>
     </div>
 
-    <p class="hint">说明：后端调用 <code>POST https://api.x.ai/v1/chat/completions</code>（OpenAI 兼容格式），Key 只在服务器环境变量里，不会写进代码或数据库。调用会消耗你自己的 xAI 账户额度，请留意账单。</p>
+    <p class="hint">说明：后端调用 <code>POST https://api.x.ai/v1/chat/completions</code>（OpenAI 兼容格式），Key 只在服务器环境变量里，不会写进代码或数据库。调用会消耗你自己的 xAI 账户额度，费用按 xAI 官方价目表估算，请以账单为准。附件只接受 .txt/.md/.py/.js/.ts/.json/.csv/.html/.css/.xml/.yaml/.log，最大 100KB，内容会作为上下文发给模型。</p>
   </main>
 </div>
 
